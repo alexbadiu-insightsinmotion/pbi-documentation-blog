@@ -70,8 +70,9 @@ function slugify(title) {
     .replace(/(^-|-$)/g, '');
 }
 
+// A post may live in a folder ("Fabric Apps/28 - ….md"): the title is the file's own name.
 function titleFromFilename(file) {
-  return file
+  return path.posix.basename(file)
     .replace(/\.md$/i, '')
     .replace(/^\d+\s*-\s*/, '')
     .trim();
