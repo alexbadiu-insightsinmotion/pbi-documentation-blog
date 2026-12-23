@@ -4,6 +4,7 @@ export const dictionary = {
   en: {
     nav: {
       home: 'Home',
+      fabricApps: 'Fabric Apps',
       deneb: 'Deneb',
       tmdl: 'TMDL',
       themes: 'Themes',
@@ -41,10 +42,19 @@ export const dictionary = {
       subscribe: 'Subscribe',
     },
     readMore: 'Read more',
+    fabricApps: {
+      title: 'Fabric Apps',
+      eyebrow: 'Fabric Apps',
+      headline: 'Apps on your own data, <span class="accent">with agents inside</span>.',
+      lede: 'Microsoft Fabric Apps keep your data, store what you write and run AI agents next to the charts. These posts follow apps I build with them, from the data engineering to the agents.',
+      metaDescription: 'Posts on apps built with Microsoft Fabric Apps: data engineering, semantic models and AI agents in one app.',
+      empty: 'No posts yet.',
+    },
   },
   fr: {
     nav: {
       home: 'Accueil',
+      fabricApps: 'Fabric Apps',
       deneb: 'Deneb',
       tmdl: 'TMDL',
       themes: 'Thèmes',
@@ -76,6 +86,14 @@ export const dictionary = {
       subscribe: "S'abonner",
     },
     readMore: 'Lire la suite',
+    fabricApps: {
+      title: 'Fabric Apps',
+      eyebrow: 'Fabric Apps',
+      headline: 'Des apps sur vos propres données, <span class="accent">avec des agents dedans</span>.',
+      lede: 'Les Fabric Apps de Microsoft gardent vos données, enregistrent ce que vous écrivez et font tourner des agents IA à côté des graphiques. Ces articles suivent les apps que je construis avec elles, de l’ingénierie des données jusqu’aux agents.',
+      metaDescription: 'Articles sur des apps construites avec Microsoft Fabric Apps : ingénierie des données, modèles sémantiques et agents IA dans une seule app.',
+      empty: 'Pas encore d’article.',
+    },
   },
 } as const;
 

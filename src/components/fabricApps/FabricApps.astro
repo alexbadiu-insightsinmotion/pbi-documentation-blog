@@ -1,0 +1,85 @@
+---
+// The Fabric Apps section: an intro, then the posts tagged "fabricapps", newest first.
+import PostCard from '../PostCard.astro';
+import { getCollection } from 'astro:content';
+import { t, type Lang } from '../../i18n/dictionary';
+
+interface Props { lang?: Lang }
+const { lang = 'en' } = Astro.props;
+const copy = t(lang).fabricApps;
+const TAG = 'fabricapps';
+const posts = lang === 'fr'
+  ? (await getCollection('blogFr')).filter((p) => p.data.tag === TAG)
+  : (await getCollection('blog')).filter((p) => p.data.tag === TAG);
+posts.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+---
+
+<section class="intro">
+  <div class="wrap">
+    <p class="eyebrow" data-reveal>{copy.eyebrow}</p>
+    <h1 class="headline" data-reveal data-reveal-delay="80" set:html={copy.headline} />
+    <p class="lede" data-reveal data-reveal-delay="160">{copy.lede}</p>
+  </div>
+</section>
+
+<section class="post-list">
+  {posts.length ? (
+    <div class="grid">
+      {posts.map((post, index) => (
+        <PostCard slug={post.id} tag={post.data.tag} author={post.data.author} cover={post.data.cover} index={index} lang={lang} />
+      ))}
+    </div>
+  ) : <p class="empty">{copy.empty}</p>}
+</section>
+
+<style>
+  .intro {
+    background: var(--bg-alt);
+    padding: clamp(80px, 12vh, 150px) clamp(24px, 5vw, 48px);
+  }
+  .wrap {
+    max-width: 1180px;
+    margin: 0 auto;
+  }
+  .eyebrow {
+    font: 600 13px/1 var(--font-sans);
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--amber);
+    margin: 0 0 26px;
+  }
+  .headline {
+    margin: 0 0 26px;
+    font-family: var(--font-serif);
+    font-weight: 800;
+    font-size: clamp(36px, 5.4vw, 68px);
+    line-height: 1.03;
+    letter-spacing: -0.02em;
+    color: var(--text);
+  }
+  .headline :global(.accent) {
+    font-style: italic;
+    color: var(--gold);
+  }
+  .lede {
+    margin: 0;
+    max-width: 700px;
+    font-size: clamp(17px, 1.6vw, 21px);
+    line-height: 1.7;
+    color: var(--text-faint);
+  }
+  .post-list {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: clamp(48px, 8vh, 96px) clamp(24px, 5vw, 48px);
+  }
+  .grid {
+    display: grid;
+    /* auto-fill, not auto-fit: with one post the card keeps a card's width instead of the whole row */
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: clamp(28px, 3vw, 40px);
+  }
+  .empty {
+    color: var(--text-faint);
+  }
+</style>

@@ -31,5 +31,6 @@
     "author": "Alex Badiu",
     "cover": "/assets/covers/self-updating-documentation-with-an-agentic-pipeline-and-rayfin.jpg",
     "excerpt": "Your documentation is out of date the moment you save it. What if it rebuilt itself on every merge, standardized its own quality, and published straight into a living Rayfin app?"
-  }
+  },
+  { "file": "Fabric Apps/28 - Garmin Coach - Analyse, plan, act with Fabric Apps.md", "tag": "fabricapps", "author": "Alex Badiu" }
 ]
